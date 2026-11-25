@@ -48,7 +48,9 @@ pl<-iSolution$GAenv
 npl<-pl
 n<-names(pl)
 if ("penv" %in% names(pl)) {npl$penv<-pl$penv$name()}
-if ("grammar" %in% names(pl)) {npl$grammar<-pl$grammar$name}
+if ("grammar" %in% names(pl)) 
+    {if (!is.null(pl$grammar))
+    npl$grammar<-pl$grammar$name}
 if ("uParApply" %in% names(pl)) 
     {if (!is.null(pl$uParApply))
       npl$uParApply<-"Function body in <o>$GAenv$uParApply"}
@@ -63,5 +65,54 @@ npl[unlist(nulls)]<-rep("NULL", sum(unlist(nulls)))
 df<-as.data.frame(npl)
 df<-t(df)
 colnames(df)<-c("Parameter Values")
+return(df)}
+
+#' Common parameters of two solution objects.
+#'
+#' @description A simple solution object consists of the solution of
+#'              one \code{xegaRun()} or one \code{xegaReRun()}. 
+#'
+#' @param so1   A (simple) solution object.    
+#' @param so2   A (simple) solution object.    
+#'
+#' @return The list of common parameter names.
+#' 
+#' @family Reflection
+#'
+#' @examples
+#' a<-xega::xegaRun(Parabola2D, max=FALSE, algorithm="sga", generations=10, popsize=20, verbose=1)
+#' b<-xega::xegaRun(Parabola2D, max=TRUE, algorithm="sga", generations=20, popsize=20)
+#' xegaCommonParameters(a, b) 
+#'
+#'@export
+xegaCommonParameters<-function(so1, so2)
+{so1p<-xegaParameters(so1)
+so2p<-xegaParameters(so2)
+return(rownames(so1p)[so1p==so2p])}
+
+#' Different parameters of two solution objects.
+#'
+#' @description A simple solution object consists of the solution of
+#'              one \code{xegaRun()} or one \code{xegaReRun()}. 
+#'
+#' @param so1   A (simple) solution object.    
+#' @param so2   A (simple) solution object.    
+#'
+#' @return A dataframe with two columns: The parameter values which differ.
+#'         The rownames are the (raw) parameter names.
+#' 
+#' @family Reflection
+#'
+#' @examples
+#' a<-xega::xegaRun(Parabola2D, max=FALSE, algorithm="sga", generations=10, popsize=20, verbose=1)
+#' b<-xega::xegaRun(Parabola2D, max=TRUE, algorithm="sga", generations=20, popsize=20)
+#' xegaDifferentParameters(a, b) 
+#'
+#'@export
+xegaDifferentParameters<-function(so1, so2)
+{so1p<-xegaParameters(so1)
+so2p<-xegaParameters(so2)
+m<-!(so1p==so2p)
+df<-cbind(so1p, so2p)[m,]
 return(df)}
 
