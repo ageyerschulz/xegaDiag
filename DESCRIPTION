@@ -15,7 +15,8 @@ Description: Print and plot functions for genetic and evolutionary algorithms
              the population statistics of an algorithm run as well as 
              the printing of time profiles of the main algorithm components
              and their comparison are provided for the convenience of the 
-             user.  
+             user. A plot for visualizing the speedup obtained 
+             by using 1 to k processors is also provided.
 License: MIT + file LICENSE
 Encoding: UTF-8
 LazyData: false
